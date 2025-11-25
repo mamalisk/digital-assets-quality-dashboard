@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  role         String   // Stored as string, mapped to enum in code
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  objectives   Objective[]
+  keyResults   KeyResult[]
+
+  @@map("users")
+}
+
+model HierarchyNode {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   // PROGRAMME, SUBPROJECT, SQUAD
+  parentId  String?
+  parent    HierarchyNode? @relation("Hierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children  HierarchyNode[] @relation("Hierarchy")
+  
+  objectives Objective[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("hierarchy_nodes")
+}
+
+model Objective {
+  id                String   @id @default(uuid())
+  title             String
+  description       String   @db.Text
+  nodeId            String
+  node              HierarchyNode @relation(fields: [nodeId], references: [id])
+  
+  parentObjectiveId String?
+  parent            Objective? @relation("ObjectiveHierarchy", fields: [parentObjectiveId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children          Objective[] @relation("ObjectiveHierarchy")
+
+  ownerId           String?
+  owner             User? @relation(fields: [ownerId], references: [id])
+
+  keyResults        KeyResult[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("objectives")
+}
+
+model KeyResult {
+  id           String   @id @default(uuid())
+  title        String
+  targetValue  Float
+  currentValue Float
+  unit         String   @default("%")
+  
+  objectiveId  String
+  objective    Objective @relation(fields: [objectiveId], references: [id])
+
+  ownerId      String
+  owner        User @relation(fields: [ownerId], references: [id])
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("key_results")
+}

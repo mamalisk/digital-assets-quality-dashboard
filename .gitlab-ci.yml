@@ -1,0 +1,28 @@
+image: node:18-alpine
+
+stages:
+  - build
+  - test
+
+cache:
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: .pre
+  script:
+    - npm ci
+
+build_app:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - .next/
+
+test_app:
+  stage: test
+  script:
+    - npm run lint
+    # - npm run test # Uncomment when tests are added

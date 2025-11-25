@@ -1,0 +1,30 @@
+# LSEG OKR Platform - Task List
+
+- [x] **Project Initialization**
+    - [x] Initialize Next.js 15 project with TypeScript
+    - [x] Configure Docker and Docker Compose
+    - [x] Set up GitLab CI/CD configuration (basic)
+- [x] **Architecture & Backend Foundation**
+    - [x] Set up Inversify for Dependency Injection
+    - [x] Define Domain Models and Repository Interfaces
+    - [x] Implement In-Memory Repository (Mock DB)
+    - [x] Select and Configure Azure SQL Database (ORM setup)
+    - [x] Implement Azure SQL Repository
+- [x] **Authentication & Authorization**
+    - [x] Configure NextAuth.js
+    - [x] Implement Role-Based Access Control (RBAC) logic
+    - [x] Seed users via Environment Variables (as requested)
+- [x] **Core Features: OKR Management**
+    - [x] Implement Hierarchy Management (Programme -> Subproject -> Squad)
+    - [x] Implement OKR CRUD (Objectives, Key Results)
+    - [x] Implement "Trickle Down" / Linking logic
+- [x] **Frontend Development**
+    - [x] Setup Global Styles (Vanilla CSS / CSS Modules)
+    - [x] Build Layout and Navigation
+    - [x] Build Admin Console (User/Role management)
+    - [x] Build Dashboard (Programme, Subproject, Squad views)
+    - [x] Build OKR Tracking Table
+- [x] **Testing & Verification**
+    - [x] Setup Unit Testing framework (Jest/Vitest)
+    - [x] Setup Functional Testing (Playwright/Cypress)
+    - [x] Verify Local Run (In-memory) vs Azure Mode
